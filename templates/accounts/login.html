@@ -1,0 +1,35 @@
+{% extends 'accounts/base_auth.html' %}
+    {% block content %}
+        <div class="login-card" id="loginCard">
+            <div class="logo">NETGUARD</div>
+            <h2>Access Portal</h2>
+
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <label for="email">Username or Email</label>
+                    <input type="text" id="email" placeholder="admin@netguard.io" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+
+                <div class="options">
+                    <label class="remember-me">
+                        <input type="checkbox" style="width: auto;"> Remember me
+                    </label>
+                    <a href="{% url 'forgot_password' %}" class="forgot-pw">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn-login">Sign In</button>
+            </form>
+
+            <p class="footer-text">
+                New user? <a href="#">Create a voucher account</a>
+            </p>
+            <p class="footer-text">
+                <a href="{% url 'home' %}">Home Page</a>
+            </p>
+        </div>
+    {% endblock content %}

@@ -1,0 +1,60 @@
+
+    {% extends 'dashboard/base.html' %}
+    {% block content %}
+        <div class="top-bar">
+            <div class="hamburger" onclick="toggleSidebar()">
+                <i class="fas fa-bars-staggered"></i>
+            </div>
+            <h2 id="page-title">Dashboard</h2>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <span id="live-clock" style="color: var(--text-dim); font-weight: 500;"></span>
+                <div style="width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(45deg, var(--accent), #818cf8);"></div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <p>Active Connections</p>
+                <div class="stat-value" id="user-count">142</div>
+                <span style="color: var(--success); font-size: 0.8rem;"><i class="fas fa-arrow-up"></i> 12% increase</span>
+            </div>
+            <div class="stat-card">
+                <p>Today's Revenue</p>
+                <div class="stat-value">$384.20</div>
+                <span style="color: var(--text-dim); font-size: 0.8rem;">74 Vouchers sold</span>
+            </div>
+            <div class="stat-card">
+                <p>Bandwidth In-Use</p>
+                <div class="stat-value">62.4 <small style="font-size: 1rem; color: var(--text-dim)">Mbps</small></div>
+                <div style="width: 100%; background: #334155; height: 6px; border-radius: 3px; margin-top: 10px;">
+                    <div style="width: 65%; background: var(--accent); height: 100%; border-radius: 3px;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-panel">
+            <div class="panel-header">
+                <h3>Live Client List</h3>
+                <button class="btn-action" style="background: var(--accent); color: var(--bg-body);" onclick="refreshData()">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Device / Host</th>
+                            <th>IP Address</th>
+                            <th>MAC Address</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="client-table">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    {% endblock content %}
+
+    

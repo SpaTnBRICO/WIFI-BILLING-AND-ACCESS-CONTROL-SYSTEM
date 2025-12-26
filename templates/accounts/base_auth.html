@@ -1,0 +1,18 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | NetGuard WiFi</title>
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+</head>
+<body>
+
+    <div class="login-container">
+        {% block content %}{% endblock content %}
+    </div>
+
+    <script src="{% static 'js/auth.js' %}"></script>
+</body>
+</html>

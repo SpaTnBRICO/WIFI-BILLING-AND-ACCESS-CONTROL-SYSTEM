@@ -1,0 +1,46 @@
+/* static/admin/css/netguard_admin.css */
+:root {
+    --primary-bg: #0f172a;
+    --accent-blue: #38bdf8;
+    --card-bg: #1e293b;
+    --text-main: #f8fafc;
+}
+
+/* Redesign the Header */
+#header {
+    background: var(--primary-bg) !important;
+    border-bottom: 2px solid var(--accent-blue);
+    padding: 15px 40px;
+}
+
+#branding h1 {
+    color: var(--accent-blue) !important;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+/* Redesign the Body and Sidebar */
+body {
+    background-color: var(--primary-bg) !important;
+    color: var(--text-main) !important;
+}
+
+#content {
+    background: transparent !important;
+}
+
+/* Card-style modules */
+.module {
+    background: var(--card-bg) !important;
+    border: 1px solid rgba(255,255,255,0.1) !important;
+    border-radius: 12px !important;
+    overflow: hidden;
+}
+
+/* Customizing buttons to match your "Connect" button */
+.button, input[type=submit] {
+    background: linear-gradient(135deg, #38bdf8 0%, #3b82f6 100%) !important;
+    border-radius: 8px !important;
+    text-transform: uppercase;
+    font-weight: bold;
+}

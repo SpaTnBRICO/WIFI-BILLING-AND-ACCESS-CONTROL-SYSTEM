@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connected | NetGuard WiFi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #22c55e; /* Green for success */
+            --accent: #38bdf8;
+            --bg: #020617;
+            --glass: rgba(30, 41, 59, 0.7);
+            --border: rgba(255, 255, 255, 0.1);
+            --text: #f8fafc;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; }
+
+        body {
+            background-color: var(--bg);
+            background-image: radial-gradient(at 50% 0%, rgba(34, 197, 94, 0.1) 0px, transparent 50%);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* QR Section */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 24px;
+            text-align: center;
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .success-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            width: 100%;
+            max-width: 450px;
+            padding: 40px 30px;
+            border-radius: 32px;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .check-icon {
+            width: 80px; height: 80px;
+            background: rgba(34, 197, 94, 0.2);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2.5rem; margin: 0 auto 20px;
+            border: 2px solid var(--primary);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 20px rgba(34, 197, 94, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+
+        h1 { font-size: 1.8rem; margin-bottom: 10px; }
+        p { color: #94a3b8; margin-bottom: 30px; }
+
+        .session-info {
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border);
+        }
+
+        .timer-label { font-size: 0.75rem; text-transform: uppercase; color: var(--accent); font-weight: 700; letter-spacing: 1px; }
+        .timer-value { font-size: 2.5rem; font-weight: 800; margin: 5px 0; font-variant-numeric: tabular-nums; }
+
+        .stats-row {
+            display: flex; justify-content: space-around;
+            margin-top: 15px; padding-top: 15px;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat-item span { display: block; font-size: 0.7rem; color: #64748b; }
+        .stat-item strong { font-size: 1rem; color: var(--text); }
+
+        .btn {
+            display: block; width: 100%; padding: 16px; border-radius: 16px;
+            font-weight: 700; text-decoration: none; transition: 0.3s;
+            cursor: pointer; border: none; font-size: 1rem;
+            background: var(--accent); color: #020617;
+        }
+        .btn:hover { transform: translateY(-3px); filter: brightness(1.1); }
+
+    </style>
+</head>
+<body>
+
+    <div class="glass-card">
+        <h3 style="font-size: 1rem; color: var(--accent);">Share Voucher</h3>
+        <p style="margin-bottom: 10px; font-size: 0.8rem;">Friends can scan this to join</p>
+        
+        <div style="background: white; padding: 10px; display: inline-block; border-radius: 12px; margin: 10px 0;">
+            <img src="{{ qr_code }}" alt="Voucher QR Code" style="width: 150px; height: 150px;">
+        </div>
+
+        <div style="font-weight: 800; font-size: 1.4rem; letter-spacing: 3px; color: var(--text);">
+            {{ voucher.code }}
+        </div>
+    </div>
+
+    <div class="success-card">
+        <div class="check-icon"><i class="fas fa-check"></i></div>
+        
+        <h1>You are Online!</h1>
+        <p>Package: <strong>{{ package.name }}</strong></p>
+
+        <div class="session-info">
+            <div class="timer-label">Time Remaining</div>
+            <div class="timer-value" id="countdown">--:--:--</div>
+            
+            <div class="stats-row">
+                <div class="stat-item">
+                    <span>Speed Limit</span>
+                    <strong>{{ package.speed_limit_mbps }} Mbps</strong>
+                </div>
+                <div class="stat-item">
+                    <span>Devices</span>
+                    <strong>{{ package.device_limit }} Max</strong>
+                </div>
+            </div>
+        </div>
+
+        <a href="https://www.google.com" target="_blank" class="btn">Continue Browsing</a>
+    </div>
+
+    <p style="margin-top: 30px; color: #475569; font-size: 0.7rem; opacity: 0.6;">
+        Voucher Created: {{ voucher.created_at|date:"M d, Y H:i" }}
+    </p>
+
+    {{ remaining_seconds|json_script:"remaining-time" }}
+
+    <script>
+        const remainingSeconds = JSON.parse(document.getElementById('remaining-time').textContent);
+        let time = parseInt(remainingSeconds);
+        const display = document.getElementById('countdown');
+
+        function startTimer() {
+            if (time <= 0) {
+                display.innerText = "00:00:00";
+                return;
+            }
+
+            const interval = setInterval(() => {
+                time--;
+                
+                let hours = Math.floor(time / 3600);
+                let minutes = Math.floor((time % 3600) / 60);
+                let seconds = time % 60;
+
+                display.innerText = 
+                    `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (time <= 0) {
+                    clearInterval(interval);
+                    window.location.reload();
+                }
+            }, 1000);
+        }
+
+        window.onload = startTimer;
+    </script>
+</body>
+</html>

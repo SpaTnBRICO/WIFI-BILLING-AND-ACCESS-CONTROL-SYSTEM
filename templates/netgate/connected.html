@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connect | NetGuard WiFi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #38bdf8;
+            --secondary: #818cf8;
+            --bg: #020617;
+            --glass: rgba(30, 41, 59, 0.7);
+            --border: rgba(255, 255, 255, 0.1);
+            --text: #f8fafc;
+            --whatsapp: #25d366;
+            --danger: #ef4444;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        body {
+            background-color: var(--bg);
+            background-image: radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.15) 0px, transparent 50%);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .brand-section { text-align: center; margin: 20px 0; }
+        .brand-name { font-size: 1.8rem; font-weight: 800; }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            width: 100%;
+            max-width: 550px;
+            padding: 25px;
+            border-radius: 24px;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            border: none;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn-connect { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #020617; }
+
+        .package-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .pkg-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            padding: 25px 15px;
+            border-radius: 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 180px;
+            transition: 0.3s;
+        }
+
+        .pkg-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+        .pkg-title { font-size: 0.75rem; color: var(--primary); font-weight: 700; }
+        .pkg-price { font-size: 1.6rem; font-weight: 800; margin: 10px 0; }
+        .pkg-time { font-size: 0.7rem; color: #94a3b8; margin-bottom: 15px; }
+
+        .btn-buy {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 8px;
+            font-size: 0.7rem;
+            border-radius: 8px;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            padding: 20px;
+        }
+
+        .modal {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        #error-msg { color: var(--danger); font-size: 0.85rem; margin-top: 10px; display: none; }
+
+        #page-loader {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: var(--bg);
+            z-index: 9999;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .loader-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(56, 189, 248, 0.1);
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 500px) {
+            .package-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
+        }
+
+        #voucher.error {
+            border-color: var(--danger) !important;
+            background: rgba(239, 68, 68, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="brand-section">
+        <h1 class="brand-name">NetGuard<span style="color:var(--primary)">.</span></h1>
+    </div>
+
+    <div class="glass-card">
+        <input type="text" id="voucher" placeholder="ENTER VOUCHER CODE">
+        <button id="voucherBtn" class="btn btn-connect" onclick="processVoucher()">Connect Now</button>
+    </div>
+
+    <p style="margin-bottom: 20px; font-size: 0.8rem; color: #94a3b8;">OR CHOOSE A PACKAGE</p>
+
+    <div class="package-grid">
+        {% for plan in packages %}
+            <div class="pkg-card">
+                <div>
+                    <p class="pkg-title">{{ plan.name }}</p>
+                    <p class="pkg-price">Ksh {{ plan.price }}</p>
+                    <p class="pkg-time">{{ plan.duration_hours }} Hours</p>
+                    {% if plan.data_limit_mb > 0 %}
+                        <p style="font-size: 0.6rem; color: var(--primary);">{{ plan.data_limit_mb }}MB Limit</p>
+                    {% else %}
+                        <p style="font-size: 0.6rem; color: var(--primary);">Unlimited Data</p>
+                    {% endif %}
+                </div>
+                <button class="btn btn-buy" onclick="openPayment('{{ plan.id }}', '{{ plan.name }}', '{{ plan.price }}')">
+                    Buy Package
+                </button>
+            </div>
+        {% empty %}
+            <p style="grid-column: span 3; text-align: center; color: #64748b;">No packages available.</p>
+        {% endfor %}
+    </div>
+
+    <input type="hidden" id="selected-package-id">
+
+    <div class="modal-overlay" id="paymentModal">
+        <div class="modal">
+            <h2 id="modalTitle">Payment</h2>
+            <p id="modalSub" style="font-size: 0.9rem; color: #94a3b8; margin: 10px 0 20px;"></p>
+            <input type="tel" id="phone" placeholder="Phone Number" style="text-align: center;">
+            <div id="error-msg">Transaction failed. Please try again.</div>
+            <button class="btn btn-connect" id="payBtn" onclick="initiatePayment()" style="margin-top: 10px;">Pay Now</button>
+            <button class="btn" style="background: transparent; color: #64748b; font-size: 0.8rem;" onclick="closeModal()">Cancel</button>
+        </div>
+    </div>
+
+    <div id="page-loader">
+        <div class="loader-spinner"></div>
+        <p class="loader-text"><h1>FINALIZING CONNECTION...</h1></p>
+        <p class="loader-text">Please do not close this window!</p>
+    </div>
+
+    <script>
+        const modal = document.getElementById('paymentModal');
+        const loader = document.getElementById('page-loader');
+        const errorMsg = document.getElementById('error-msg');
+        const voucherBtn = document.getElementById('voucherBtn');
+        const payBtn = document.getElementById('payBtn');
+
+        // FIX 1: The logic to open the modal
+        function openPayment(id, name, price) {
+            document.getElementById('selected-package-id').value = id;
+            document.getElementById('modalTitle').innerText = "Pay Ksh " + price;
+            document.getElementById('modalSub').innerText = "Paying for " + name;
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+            errorMsg.style.display = 'none';
+            resetButtons();
+        }
+
+        function resetButtons() {
+            // FIX 2: Reset buttons back to original state
+            voucherBtn.innerHTML = 'Connect Now';
+            payBtn.innerHTML = 'Pay Now';
+            payBtn.style.background = '';
+            payBtn.style.pointerEvents = 'auto';
+            payBtn.style.opacity = '1';
+            loader.style.display = 'none';
+        }
+
+        // FIX 3: Reset when user clicks the "Back" button
+        window.addEventListener('pageshow', (event) => {
+            if (event.persisted) {
+                resetButtons();
+            }
+        });
+
+        function initiatePayment() {
+            const phone = document.getElementById('phone').value;
+            const packageId = document.getElementById('selected-package-id').value;
+
+            payBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> SIMULATING...';
+            payBtn.style.pointerEvents = 'none';
+
+            fetch("/netgate/connect/initiate-payment/", {
+                method: "POST",
+                body: JSON.stringify({ phone: phone, package_id: packageId }),
+                headers: { "Content-Type": "application/json" }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if(data.success) {
+                    // Start checking if the "payment" is done every 2 seconds
+                    const pollInterval = setInterval(() => {
+                        fetch(`/netgate/connect/check-status/?transaction_id=${data.transaction_id}`)
+                        .then(res => res.json())
+                        .then(statusData => {
+                            // We wait for the 'ready' signal from the backend
+                            if(statusData.ready) {
+                                clearInterval(pollInterval);
+                                
+                                // Visual feedback
+                                payBtn.innerHTML = '<i class="fas fa-check"></i> SESSION ACTIVE!';
+                                payBtn.style.background = '#22c55e';
+                                
+                                // Final short delay for a smooth transition
+                                setTimeout(() => {
+                                    modal.style.display = 'none'; // Closes the payment modal
+                                    loader.style.display = 'flex'; // Shows "FINALIZING CONNECTION..."
+                                    window.location.href = `/netgate/connect/connected/${statusData.transaction_id}/`; 
+                                }, 1200);
+                            }
+                        });
+                    }, 2000); // Check every 2 seconds
+                }
+            });
+        }
+
+        function processVoucher() {
+            const voucherInput = document.getElementById('voucher');
+            const code = voucherInput.value;
+            
+            if(!code) {
+                shakeElement(voucherInput);
+                return;
+            }
+
+            voucherBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> VERIFYING...';
+            voucherBtn.disabled = true;
+
+            fetch("/netgate/connect/process-voucher/", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": getCookie('csrftoken') // Ensure CSRF is handled
+                },
+                body: JSON.stringify({ voucher_code: code })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if(data.success) {
+                    loader.style.display = 'flex';
+                    setTimeout(() => {
+                        window.location.href = `/netgate/connect/connected/${data.transaction_id}/`;
+                    }, 1000);
+                } else {
+                    // Failure logic
+                    voucherBtn.innerHTML = 'Connect Now';
+                    voucherBtn.disabled = false;
+                    shakeElement(voucherInput);
+                    alert(data.message);
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                voucherBtn.innerHTML = 'Connect Now';
+                voucherBtn.disabled = false;
+            });
+        }
+
+        // Utility function for the shake effect
+        function shakeElement(el) {
+            el.style.border = "1px solid var(--danger)";
+            el.animate([
+                { transform: 'translateX(0)' },
+                { transform: 'translateX(-10px)' },
+                { transform: 'translateX(10px)' },
+                { transform: 'translateX(0)' }
+            ], { duration: 300, iterations: 2 });
+        }
+
+        // Helper to get CSRF token from cookies
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+wifi/
+*.pyc
+__pycache__/
+db.sqlite3
+wifi.env
+media/

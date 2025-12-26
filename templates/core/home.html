@@ -1,0 +1,101 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetGuard | WiFi Access Control</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+
+    <nav>
+	    <div class="logo">NETGUARD</div>
+	    
+	    <div class="menu-toggle" id="mobile-menu">
+	        <span class="bar"></span>
+	        <span class="bar"></span>
+	        <span class="bar"></span>
+	    </div>
+
+	    <ul class="nav-links" id="nav-list">
+	        <li><a href="#">Dashboard</a></li>
+	        <li><a href="#">Vouchers</a></li>
+	        <li><a href="#">Analytics</a></li>
+	        <li><a href="#">Settings</a></li>
+	    </ul>
+	</nav>
+
+    <header>
+        <h1>Smart WiFi <span class="highlight">Control</span></h1>
+        <p class="hero-p">Automate your billing, manage user access, and scale your hotspot business with our enterprise-grade captive portal.</p>
+        <a href="{% url 'connected' %}" class="btn">Connect</a>
+    </header>
+    <section class="pricing-section">
+	    <div class="section-title">
+	        <h2>Flexible <span class="highlight">Data Plans</span></h2>
+	        <p>Choose the plan that fits your browsing needs.</p>
+	    </div>
+	    
+	    <div class="pricing-grid">
+	        <div class="price-card">
+	            <div class="plan-name">Basic Access</div>
+	            <div class="price">Ksh1.50<span>/ 2 Hours</span></div>
+	            <ul class="plan-features">
+	                <li>Up to 5Mbps Speed</li>
+	                <li>Single Device</li>
+	                <li>Email Support</li>
+	            </ul>
+	            <button class="price-btn" onclick="selectPlan('Basic')">Buy Voucher</button>
+	        </div>
+
+	        <div class="price-card popular">
+	            <div class="popular-badge">Most Popular</div>
+	            <div class="plan-name">Day Pass</div>
+	            <div class="price">Ksh5.00<span>/ 24 Hours</span></div>
+	            <ul class="plan-features">
+	                <li>Unlimited Speed</li>
+	                <li>Up to 3 Devices</li>
+	                <li>Priority Connection</li>
+	            </ul>
+	            <button class="price-btn" onclick="selectPlan('Day Pass')">Buy Voucher</button>
+	        </div>
+
+	        <div class="price-card">
+	            <div class="plan-name">Weekly Pro</div>
+	            <div class="price">Ksh25.00<span>/ 7 Days</span></div>
+	            <ul class="plan-features">
+	                <li>Unlimited Speed</li>
+	                <li>Up to 5 Devices</li>
+	                <li>24/7 Tech Support</li>
+	            </ul>
+	            <button class="price-btn" onclick="selectPlan('Weekly Pro')">Buy Voucher</button>
+	        </div>
+	    </div>
+	</section>
+    <section class="features">
+        <div class="card">
+            <h3>System Status</h3>
+            <p id="status-text"><span class="status-dot"></span> Gateway Online</p>
+            <p style="font-size: 0.8rem; color: var(--text-dim); margin-top: 10px;">Active Sessions: <span id="user-count">24</span></p>
+        </div>
+        <div class="card">
+            <h3>Billing Overview</h3>
+            <p>Total Revenue (24h): <strong>Ksh452.00</strong></p>
+            <p style="font-size: 0.8rem; color: var(--text-dim); margin-top: 10px;">Pending Vouchers: 12</p>
+        </div>
+        <div class="card">
+            <h3>Quick Actions</h3>
+            <button class="btn" style="width: 100%; margin-top: 10px; font-size: 0.9rem;" onclick="generateVoucher()">Generate Voucher</button>
+        </div>
+    </section>
+
+    <div id="portal" class="login-box">
+        <h3>User Access Control</h3>
+        <p style="color: var(--text-dim); font-size: 0.9rem; margin-bottom: 1rem;">Enter voucher code to connect</p>
+        <input type="text" placeholder="Voucher Code (XXXX-XXXX)">
+        <button class="btn" style="width: 100%;">Authenticate</button>
+    </div>
+<script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

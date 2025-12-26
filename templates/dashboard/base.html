@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetGuard | Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="{% static 'css/dash.css' %}">
+</head>
+<body>
+
+    <div id="overlay" onclick="toggleSidebar()"></div>
+
+    <aside id="sidebar">
+        <div class="close-menu" onclick="toggleSidebar()">
+            <i class="fas fa-times"></i>
+        </div>
+        <div class="brand"><i class="fas fa-shield-halved"></i> NETGUARD</div>
+        
+        <nav class="nav-menu">
+            <a href="{% url 'index' %}" class="nav-link active"><i class="fas fa-th-large"></i> Overview</a>
+            <a href="{% url 'voucher' %}" class="nav-link"><i class="fas fa-ticket"></i> Vouchers</a>
+            <a href="#" class="nav-link"><i class="fas fa-users"></i> Clients</a>
+            <a href="#" class="nav-link"><i class="fas fa-signal"></i> Nodes</a>
+            <a href="{% url 'sales_revenue' %}" class="nav-link"><i class="fas fa-file-invoice-dollar"></i> Sales</a>
+            <a href="#" class="nav-link"><i class="fas fa-sliders"></i> Settings</a>
+        </nav>
+
+        <a href="#" class="nav-link" style="color: var(--danger); margin-top: auto;">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+    </aside>
+
+    <main>
+        {% block content %}
+        {% endblock content %}
+    </main>
+
+    <script src="{% static 'js/dash.js' %}"></script>
+</body>
+</html>

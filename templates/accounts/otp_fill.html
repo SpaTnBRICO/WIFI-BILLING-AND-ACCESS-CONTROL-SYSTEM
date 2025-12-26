@@ -1,0 +1,58 @@
+{% extends 'accounts/base_auth.html' %}
+    {% block content %}
+    <div class="login-card">
+        <div class="logo">NETGUARD</div>
+        <h2>Verify OTP</h2>
+        <p style="color: var(--text-dim); margin-bottom: 25px;">Enter the 6-digit code sent to your email.</p>
+
+        <div class="otp-inputs" id="otp-group">
+            <input type="text" class="otp-field" maxlength="1" pattern="\d*">
+            <input type="text" class="otp-field" maxlength="1" pattern="\d*">
+            <input type="text" class="otp-field" maxlength="1" pattern="\d*">
+            <input type="text" class="otp-field" maxlength="1" pattern="\d*">
+            <input type="text" class="otp-field" maxlength="1" pattern="\d*">
+            <input type="text" class="otp-field" maxlength="1" pattern="\d*">
+        </div>
+
+        <p class="footer-text">Didn't get a code? <a href="#">Resend</a></p>
+        <p class="footer-text">Didn't get a code? <a href="{% url 'newpassword' %}">New</a></p>
+    </div>
+</div>
+
+<script>
+    const inputs = document.querySelectorAll('.otp-field');
+    
+    inputs.forEach((input, index) => {
+        input.addEventListener('keyup', (e) => {
+            if (e.target.value.length === 1 && index < inputs.length - 1) {
+                inputs[index + 1].focus(); // Move to next
+            }
+            
+            // Auto-submit check
+            const code = Array.from(inputs).map(i => i.value).join('');
+            if (code.length === 6) {
+                verifyOTP(code);
+            }
+        });
+
+        // Handle backspace
+        input.addEventListener('keydown', (e) => {
+            if (e.key === "Backspace" && !e.target.value && index > 0) {
+                inputs[index - 1].focus();
+            }
+        });
+    });
+
+    function verifyOTP(code) {
+        // Mock verification: In this example, '123456' is the correct code
+        if (code === "123456") {
+            window.location.href = "/accounts/newpassword/";
+        } else {
+            alert("Invalid Code. Try 123456");
+            inputs.forEach(i => i.value = ""); // Clear inputs
+            inputs[0].focus();
+        }
+    }
+</script>
+
+{% endblock content %}
